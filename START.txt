@@ -1,0 +1,58 @@
+TriggerMint 2.0.1    |    DualSense profiles for Windows x64    |    MIT
+
+ENGLISH
+
+1. Extract the entire ZIP into a local folder. Close OfflinePad if running.
+   Run TriggerMint.exe without administrator rights. Windows may flag an
+   unfamiliar unsigned app. Check the SHA-256 on the release page or build
+   the source yourself. Leave Windows protection enabled.
+2. Connect a DualSense. USB with a data cable is the best first test.
+   Test applies the selected preset for 25 seconds. Press Esc in the window
+   or click Stop to end the test early. Check L2 and R2 travel.
+3. Choose Auto and minimize the window. Start RDR2.exe or HITMAN3.exe.
+   The bottom row shows the game detected and the actual preset.
+   Closing the last matched game releases both triggers in Auto.
+4. For another game, choose + New, enter a name and browse to its game .exe.
+   Save and adjust the sliders. Use Copy for variants and Set for Auto
+   for the one that should activate with that game.
+5. Manual applies your selection immediately. Off releases both triggers.
+   Close TriggerMint before using another trigger utility or a game that
+   has native adaptive trigger support. Closing normally releases the effect.
+
+Effects are sent once on change. If another app takes control, turn Off
+and close that app before returning to Auto. Stop if noise persists.
+Settings are in %LOCALAPPDATA%\TriggerMint. Windows 10/11 x64 and .NET
+Framework 4.8 recommended. The app supplies fixed resistance per game.
+No button remapping, game event detection, sound routing or Xbox emulation.
+It applies the same effect to all compatible connected controllers.
+Only USB on a standard DualSense was tested on hardware for this release.
+Bluetooth and DualSense Edge support are experimental.
+
+РУССКИЙ
+
+1. Распакуй ZIP в локальную папку. Закрой OfflinePad, если он запущен.
+   Запусти TriggerMint.exe без прав администратора. У файла нет цифровой
+   подписи. Если Windows покажет предупреждение, сверь SHA-256 с релизом
+   или собери из исходников. Оставь защиту Windows включённой.
+2. Подключи DualSense. Начни с USB-кабеля с передачей данных. Нажми
+   «Тест · 25 с» и плавно нажми L2 и R2. «Стоп» или Esc в окне завершат
+   тест раньше. Полосы «Ход» показывают глубину нажатия.
+3. Выбери «Авто», сверни программу и запускай RDR2 или HITMAN.
+   Внизу видны обнаруженная игра и действующий пресет. Когда закроешь
+   последнюю подходящую игру, программа снимет сопротивление.
+4. Для другой игры нажми «+ Новый», назови пресет и выбери через «Обзор»
+   файл самой игры .exe. Сохрани и двигай ползунки. «Копия» создаёт
+   вариант, «Для Авто» назначает его основным для этой игры.
+5. «Вручную» сразу применяет выбранный пресет. «Выкл.» снимает упор.
+   Закрой приложение перед другой утилитой для курков или игрой со своими
+   адаптивными курками. При штатном выходе программа снимает упор.
+
+Команда отправляется один раз при смене эффекта. При треске выбери
+«Выкл.». Закрой другие программы, управляющие курками. Если треск
+остаётся, отключи геймпад и не используй сопротивление до проверки.
+Настройки хранятся в %LOCALAPPDATA%\TriggerMint. Подходит для Windows
+10/11 x64 с .NET Framework 4.8. Сопротивление постоянно в пределах пресета.
+Программа не получает события игры, не переназначает кнопки, не меняет
+аудио и не эмулирует Xbox. Один пресет действует на все подключённые
+совместимые геймпады. На настоящем геймпаде проверен обычный DualSense
+по USB. Bluetooth и DualSense Edge пока экспериментальные.

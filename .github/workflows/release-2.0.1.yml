@@ -1,0 +1,53 @@
+name: Build and publish 2.0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-2.0.1.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile app and run offline checks
+        shell: cmd
+        run: call build.cmd test
+      - name: Package and verify
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = 'TriggerMint-2.0.1-win-x64.zip'
+          New-Item -ItemType Directory -Path TriggerMint | Out-Null
+          Copy-Item -LiteralPath 'bin/TriggerMint.exe','LICENSE','START.txt' -Destination TriggerMint
+          Compress-Archive -LiteralPath TriggerMint -DestinationPath $package
+          Expand-Archive -LiteralPath $package -DestinationPath verify
+          $exe = (Get-FileHash bin/TriggerMint.exe).Hash
+          if ((Get-FileHash verify/TriggerMint/TriggerMint.exe).Hash -ne $exe) { throw 'EXE hash mismatch' }
+          $zip = (Get-FileHash $package).Hash
+          @(
+            '**Download TriggerMint-2.0.1-win-x64.zip** under Assets. Extract it and run TriggerMint.exe. Windows x64, .NET Framework 4.8 recommended. The binary is unsigned.'
+            ''
+            'Connect a DualSense over USB and leave Auto on. Includes Red Dead Redemption 2 and HITMAN presets, custom presets, live trigger travel and a 25-second preview. One command per effect change. No periodic refresh. Resistance is fixed per preset. Bluetooth and Edge are experimental.'
+            ''
+            'Распакуй архив, запусти TriggerMint.exe, подключи DualSense по USB и выбери «Авто». Для своей игры нажми «+ Новый». Внутри есть инструкция START.txt.'
+            ''
+            '**SHA-256**'
+            ''
+            "- ZIP $zip"
+            "- EXE $exe"
+          ) | Set-Content -Encoding utf8 -Path notes.md
+          Get-Content notes.md
+      - name: Publish the tested binary
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.1 TriggerMint-2.0.1-win-x64.zip --target "$env:GITHUB_SHA" --title "TriggerMint 2.0.1 - DualSense adaptive triggers for Windows" --notes-file notes.md
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          gh release view v2.0.1 --json url,assets,isDraft
